@@ -90,9 +90,8 @@ svg{display:block;pointer-events:none;overflow:visible}
  #openBag{left:68%;top:50%;width:calc(370 * var(--u))}
  #openButton{left:31%;top:73%;height:48px;padding-inline:26px;font-size:17px}
 }
-/* Native scrolling remains available during both sequences. */
-body.folded #letter{display:none}
-body:not(.interactive) #openButton,.unwrapped #openButton{display:none}
+/* Bow and wrapped sweets */
+body:not(.interactive) #openButton{display:none}
 body:not(.interactive) #openBag{cursor:default}
 .opening #openButton{opacity:0}
 .is-open #giftNote,.is-open #frill,.is-open #leftLoop,.is-open #rightLoop,.is-open #leftTail,.is-open #rightTail,.is-open #knot,.is-open #ties,.is-open #charm,.is-open #bagBody{animation-duration:.79s;animation-timing-function:cubic-bezier(.23,.75,.34,1);animation-fill-mode:both;transform-box:view-box}
@@ -112,7 +111,7 @@ body:not(.interactive) #openBag{cursor:default}
 @keyframes widen{15%{transform:scale(.86,.83)}50%{transform:scale(1.38,1.06)}100%{transform:scale(1.22,.91)}}
 @keyframes bounce{15%{transform:scale(1.03,.95)}38%{transform:scale(.98,1.03)}61%{transform:scale(1.02,.99)}100%{transform:none}}
 @keyframes sway{22%{transform:rotate(12deg)}48%{transform:rotate(-12deg)}82%{transform:rotate(3deg)}100%{transform:none}}
-.flying{position:absolute;top:0;left:0;z-index:30;pointer-events:none;will-change:transform;transform-origin:center}
+.flying{position:fixed;top:0;left:0;z-index:30;pointer-events:none;will-change:transform;transform-origin:center}
 @media(prefers-reduced-motion:reduce){.is-open #parcel *{animation:none!important}#openButton{transition:none}}
 #onceMore{position:relative;padding-top:.25em;overflow:hidden}
 .illustration{width:100%;margin-inline:auto;max-width:610px;position:relative}
@@ -146,15 +145,22 @@ body:not(.interactive) #openBag{cursor:default}
  @keyframes arrive{0%{opacity:0;transform:translateY(-11px)}100%{opacity:1;transform:none}}
 }
 body:not(.interactive) .bottomSpace{height:auto;padding-bottom:1.25em}
-/* A picture book with native vertical scrolling */
-#story,.readbar,.interactive #letter,.interactive.folded #story,.interactive.reading #story,.interactive.reading .cover{display:none}
-.interactive:not(.folded):not(.reading) #story,.interactive.reading #letter{display:block}
-.interactive.unwrapped #openButton{display:flex}
-body.interactive.folded #story{display:block;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
-html.snap{scroll-snap-type:y mandatory;scroll-padding:0}
-html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
+/* The script-free document is a letter. The enhanced card has a single stage. */
+#story,.readbar,.interactive #letter,.interactive .cover:not(.inFrame),.act{display:none}
 :root{--screen:100vh}
 @supports (height:100dvh){:root{--screen:100dvh}}
+html.deck,html.deck body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:#fff9e9}
+.deck main{position:fixed;top:0;left:0;width:100%;height:var(--screen);overflow:hidden;isolation:isolate}
+.deck .cover{--sky:var(--screen);position:absolute;left:0;top:0;width:100%}
+.deck #story,.deck .act,.interactive.reading #letter{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.interactive:not(.reading):not(.folded) #story,.interactive.opening #story,.act.inFrame,.act.prepared,.interactive.reading #letter{display:block}
+.deck .act.inFrame,.interactive.reading #letter{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.deck #story{touch-action:pan-y pinch-zoom}
+.deck .paper-grain{position:fixed}
+.act.prepared{visibility:hidden;pointer-events:none}
+.opening #story{pointer-events:none}
+.opening .a1 .passage p,.opening .a1 .go-row,.opening .a1 .booknav,.opening .a1 .handtitle{opacity:var(--arrival,0)}
+.garland{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 .act{--tone:#ffddbe;--aheight:min(97vw,calc(var(--screen)*.53),539px);--ending:clamp(15px,calc(var(--screen)*.048),45px);position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 30% at 50% -10%,var(--tone),transparent),linear-gradient(180deg,#fffae9 0%,#fffdf4 56%,#fff9e9 100%);isolation:isolate;outline:none}
 .a2{--tone:#ffd3d2}.a3{--tone:#ffdfa4}.a4{--tone:#c2f2ed}.a5{--tone:#ffcbc6}.a6{--tone:#e3f4bd}.a7{--tone:#ffcbbb}.a8{--tone:#ffe0a4}
 .page{position:relative;max-width:630px;margin-inline:auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 0 max(var(--ending),calc(var(--safe) + 7px));min-height:var(--screen);display:flex;flex-direction:column}
@@ -163,7 +169,8 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
 .whole{justify-content:flex-end}.mail{width:22px;height:22px}.nav-arrow{width:18px;height:18px}
 .prev .nav-arrow{width:16px;height:16px}
 .trail{display:flex;gap:5.5px;align-items:center}
-.trail i{width:5px;height:5px;background:#e5b585;border-radius:50%}
+.trail i{width:5px;height:5px;background:#e6bd8c;border-radius:50%}
+.trail i.past{background:#ee7c54}
 .nowCandy{width:27px;height:19px}
 .bot-left,.bot-right{width:min(26vw,184px);position:absolute;bottom:-6px;left:-1px;z-index:-1}
 .bot-right{left:auto;right:-2px;transform:rotate(3deg)}
@@ -211,7 +218,7 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
 .a8 .ha .margin{right:calc(100% + 6px)}
 .reading .readbar{position:sticky;top:0;display:flex;z-index:4;justify-content:center;padding-top:env(safe-area-inset-top,0px);background:#fff4dcf7;border-bottom:1px solid #edbe86aa}
 .readbar button{color:#a54422;letter-spacing:.025em;font-size:15px;justify-content:center}
-.readbar .nav-arrow{transform:rotate(-90deg)}
+
 .reading #letter{padding-top:0}
 @media (min-width:520px){
  .passage{padding-inline:85px 47px}
@@ -283,8 +290,14 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
  .bot-left,.bot-right{width:13vw}
 }
 @media(prefers-reduced-motion:no-preference){
- .inFrame .moment{animation:emerge .48s both ease-out}
- .inFrame .handtitle{animation:emerge .37s both ease-out}
+ .interactive{--step:16px}
+ .interactive.backward{--step:-16px}
+ .leaving .spread,.leaving .go-row{animation:leave .125s ease-in both}
+ .entering .spread,.entering .go-row,.cover.entering{animation:enter .255s cubic-bezier(.2,.65,.3,1) both}
+ .entering .nowCandy{animation:popIn .245s ease-out both}
+ @keyframes leave{to{opacity:0;transform:translateX(calc(-1 * var(--step))) scale(.992)}}
+ @keyframes enter{from{opacity:0;transform:translateX(var(--step)) scale(.991)}to{opacity:1;transform:none}}
+ @keyframes popIn{from{transform:scale(.5) rotate(18deg)}74%{transform:scale(1.12)}to{transform:none}}
  .inFrame .floaties{animation:buoyant 2.4s ease-in-out alternate infinite}
  .inFrame .cheers{transform-origin:141px 165px;animation:toast 4s ease-in-out infinite}
  .inFrame .steam{animation:aroma 2s ease-out infinite}
@@ -296,7 +309,7 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
  .menuRow.picked p,.luckRow.picked p{animation:arrive .32s ease-out both}
  .menuRow.picked svg,.luckRow.picked svg{animation:turn .4s ease-out both}
  .dinner.served .supperDish{transform-box:fill-box;transform-origin:center;animation:plop .44s ease-out both}
- @keyframes emerge{from{transform:translateY(13px) scale(.974)}to{transform:none}}
+
  @keyframes buoyant{from{transform:translateY(0)}to{transform:translateY(-7px)}}
  @keyframes toast{0%,37%,57%,100%{transform:none}43%,50%{transform:rotate(8deg)}46%{transform:rotate(5deg)}}
  @keyframes aroma{0%{opacity:0;transform:translateY(6px)}44%{opacity:.87}100%{opacity:0;transform:translateY(-14px)}}
@@ -352,7 +365,7 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
 @media (max-width:390px){.a3 .menuRow{gap:8px;font-size:15px}}
 @media(max-width:355px){.a3 .menuRow,.a7 .luckRow{font-size:14px}}
 
-.opening .a1 .booknav{visibility:hidden}
+
 </style>
 </head>
 <body>
@@ -695,7 +708,7 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
 </g>
 </defs></svg>
 <main aria-label="再走一圈">
-  <section class="cover" aria-label="给姐姐送喜糖">
+  <section class="cover" aria-label="第一幕，给姐姐送喜糖">
     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="horizon" preserveAspectRatio="none">
 <path d="M0 104H800V523H0Z" fill="url(#blue)"/>
 <path d="M-1 393Q23 353 80 379T161 379Q196 340 245 365T312 389Q369 364 414 389Q485 307 558 379T663 369Q748 329 814 378V519H-1Z" fill="#b4dfc7"/>
@@ -803,11 +816,11 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
       <svg class="burst last" viewBox="-13 -13 26 19" aria-hidden="true" stroke-linecap="round"><use href="#dash"/></svg>
     </button>
   </section>
-  <div id="story" aria-label="再走一圈"><section class="act a1" aria-label="一袋好话" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+  <div id="story" aria-label="再走一圈"><section class="act a1" aria-label="第2幕，一袋好话" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第2幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>回封面</button>
-    <span class="trail" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>回封面</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-18)"/></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -816,13 +829,13 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
            </div>
            <div class="writing"><div class="passage"><div data-original="0" class="para lineOne"><span class="margin" data-flavor="0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-19deg)"><use xlink:href="#candy0"/></svg></span><p>宇红姐姐，新婚快乐呀！</p></div><div data-original="1" class="para"><span class="margin" data-flavor="1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(17deg)"><use xlink:href="#candy1"/></svg></span><p>姐，我真替你高兴！今天你和姐夫负责发喜糖，我负责把好听的话都说<span class="phrase">给你俩听！</span></p></div></div><div class="flavors"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-12deg)"><use xlink:href="#candy2"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-96 -22 192 44" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><use xlink:href="#leaf0" transform="translate(-40 0) rotate(-68) scale(0.69)"/><use xlink:href="#leaf2" transform="translate(-49 -3) rotate(-22) scale(0.46)"/><use xlink:href="#bloom0" transform="translate(-66 0) rotate(4) scale(0.52)"/><use xlink:href="#petal1" transform="translate(-86 3) rotate(32) scale(0.55)"/><g transform="scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(-40 0) rotate(-68) scale(0.69)"/><use xlink:href="#leaf2" transform="translate(-49 -3) rotate(-22) scale(0.46)"/><use xlink:href="#bloom0" transform="translate(-66 0) rotate(4) scale(0.52)"/><use xlink:href="#petal1" transform="translate(-86 3) rotate(32) scale(0.55)"/></g></svg></div></div>
           </div>
-          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 8L11 15L18 8" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
+          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M8 4L15 11L8 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
           </div>
-          </section><section class="act a2" aria-label="甜甜蜜蜜" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+          </section><section class="act a2" aria-label="第3幕，甜甜蜜蜜" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第3幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
-    <span class="trail" aria-hidden="true"><i></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy2" transform="rotate(-18)"/></svg><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -831,13 +844,13 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
            </div>
            <div class="writing"><div class="passage"><div data-original="2" class="para"><span class="margin" data-flavor="2"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-12deg)"><use xlink:href="#candy2"/></svg></span><p>先祝你们甜甜蜜蜜！希望<span class="phrase">十年以后</span>，你俩手牵手出门约会，旁人见了还以为你们<span class="phrase">刚结婚呢！</span></p></div></div><div class="littleWish"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36 26" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><use xlink:href="#heart" transform="translate(15 13) rotate(-13) scale(0.72)" color="#f24a39"/><use xlink:href="#heart" transform="translate(28 5) rotate(6) scale(0.35)" color="#ff998c"/></svg><p>奶茶可以三分糖，你俩的日子，<span class="phrase">必须全糖！</span></p></div></div>
           </div>
-          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 8L11 15L18 8" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
+          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M8 4L15 11L8 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
           </div>
-          </section><section class="act a3" aria-label="热热闹闹" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+          </section><section class="act a3" aria-label="第4幕，热热闹闹" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第4幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
-    <span class="trail" aria-hidden="true"><i></i><i></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg><i></i><i></i><i></i><i></i><i></i></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy3" transform="rotate(-18)"/></svg><i></i><i></i><i></i><i></i><i></i></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -877,13 +890,13 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
            </div>
            <div class="writing"><div class="passage"><div data-original="3" class="para"><span class="margin" data-flavor="3"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(19deg)"><use xlink:href="#candy3"/></svg></span><p>再祝你们的小家热热闹闹，冰箱里装满爱吃的东西，客厅里常常笑成一团。就连商量<span class="phrase">“晚上吃什么”</span>，最后也能变成一场说走就走<span class="phrase">的约会！</span></p></div></div><div class="menuRow"><p class="answer" aria-live="polite">双人小火锅，越煮越红火！</p><button type="button" id="pickSupper" class="againMini"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M4 5A8 8 0 1 1 2.3 12M4 1V6H9" fill="none" stroke="currentColor" stroke-width="2"/></svg>换道菜</button></div></div>
           </div>
-          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 8L11 15L18 8" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
+          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M8 4L15 11L8 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
           </div>
-          </section><section class="act a4" aria-label="顺顺利利" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+          </section><section class="act a4" aria-label="第5幕，顺顺利利" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第5幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
-    <span class="trail" aria-hidden="true"><i></i><i></i><i></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg><i></i><i></i><i></i><i></i></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy6" transform="rotate(-18)"/></svg><i></i><i></i><i></i><i></i></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -900,13 +913,13 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
            </div>
            <div class="writing"><div class="passage"><div data-original="4" class="para"><span class="margin" data-flavor="6"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-16deg)"><use xlink:href="#candy6"/></svg></span><p>祝你俩工作顺顺利利，钱包越来越鼓，假期总能凑到一块儿。想看的风景一起去看，想吃的那家店，去的时候刚好<span class="phrase">不用排队！</span></p></div></div><div class="littleWish"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36 26" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><use xlink:href="#heart" transform="translate(15 13) rotate(-13) scale(0.72)" color="#f24a39"/><use xlink:href="#heart" transform="translate(28 5) rotate(6) scale(0.35)" color="#ff998c"/></svg><p>再祝你们假条一递就批，<span class="phrase">车票一抢就有！</span></p></div></div>
           </div>
-          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 8L11 15L18 8" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
+          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M8 4L15 11L8 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
           </div>
-          </section><section class="act a5" aria-label="姐姐专属" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+          </section><section class="act a5" aria-label="第6幕，姐姐专属" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第6幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
-    <span class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg><i></i><i></i><i></i></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy5" transform="rotate(-18)"/></svg><i></i><i></i><i></i></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -915,13 +928,13 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
            </div>
            <div class="writing"><div class="passage"><div data-original="5" class="para special"><span class="margin" data-flavor="5"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-15deg)"><use xlink:href="#candy5"/></svg><span class="mine">姐姐专属</span></span><p>不过，我可得偏心一回。这颗最甜的，单独留给我的<span class="phrase">宇红姐姐！</span></p></div><div data-original="6" class="para"><span class="margin" data-flavor="4"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(13deg)"><use xlink:href="#candy4"/></svg></span><p>姐，祝你喜欢的事有时间做，想做的事有底气去试，随口说过的小愿望也有人悄悄记在心里。希望每次见到你，你都有一肚子<span class="phrase">好消息</span><span class="phrase">讲给我听！</span></p></div></div></div>
           </div>
-          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 8L11 15L18 8" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
+          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M8 4L15 11L8 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
           </div>
-          </section><section class="act a6" aria-label="和和美美" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+          </section><section class="act a6" aria-label="第7幕，和和美美" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第7幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
-    <span class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg><i></i><i></i></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy9" transform="rotate(-18)"/></svg><i></i><i></i></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -930,13 +943,13 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
            </div>
            <div class="writing"><div class="passage"><div data-original="7" class="para"><span class="margin" data-flavor="9"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-14deg)"><use xlink:href="#candy9"/></svg></span><p>也祝你和姐夫身体健健康康，日子和和美美。往后一起拿主意，一起实现心愿，一年比一年更有默契，一年比一年更<span class="phrase">喜欢对方。</span></p></div></div><div class="littleWish"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36 26" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><use xlink:href="#heart" transform="translate(15 13) rotate(-13) scale(0.72)" color="#f24a39"/><use xlink:href="#heart" transform="translate(28 5) rotate(6) scale(0.35)" color="#ff998c"/></svg><p>连最后一口好吃的，<span class="phrase">都抢着留给对方！</span></p></div></div>
           </div>
-          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 8L11 15L18 8" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
+          <div class="go-row"><button type="button" class="forward">下一幕<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M8 4L15 11L8 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
           </div>
-          </section><section class="act a7" aria-label="好事成双" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+          </section><section class="act a7" aria-label="第8幕，好事成双" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第8幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
-    <span class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg><i></i></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy4" transform="rotate(-18)"/></svg><i></i></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -945,13 +958,13 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
            </div>
            <div class="writing"><div class="passage"><div class="para additional"><span class="margin"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet"><use xlink:href="#candy9" transform="rotate(-14)"/></svg></span><p>哎，袋底还藏着几颗！这些小小的好运，也都送给你俩！</p></div></div><div class="luckRow"><p class="luckyText" aria-live="polite">买到的西瓜个个甜，<br>最甜的那一勺，一人一半！</p><button type="button" id="pickWish" class="againMini"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M4 5A8 8 0 1 1 2.3 12M4 1V6H9" fill="none" stroke="currentColor" stroke-width="2"/></svg>再抓一颗</button></div></div>
           </div>
-          <div class="go-row"><button type="button" class="forward">去散步<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 8L11 15L18 8" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
+          <div class="go-row"><button type="button" class="forward">去散步<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M8 4L15 11L8 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></button></div>
           </div>
-          </section><section class="act a8" aria-label="白头偕老" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg>
+          </section><section class="act a8" aria-label="第9幕，白头偕老" tabindex="-1">
+          <div class="garland" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-left"><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="bot-right"><g transform="translate(100 0) scale(-1 1)" ><use xlink:href="#leaf0" transform="translate(18 95) rotate(-33) scale(1.04)"/><use xlink:href="#leaf2" transform="translate(24 91) rotate(10) scale(1.26)"/><use xlink:href="#leaf1" transform="translate(36 80) rotate(44) scale(1.05)"/><use xlink:href="#sprout" transform="translate(9 87) rotate(-11) scale(0.84)"/><use xlink:href="#sweetFlower" transform="translate(12 59) rotate(-17) scale(0.86)" color="#ffcb49"/><use xlink:href="#bloom1" transform="translate(22 85) rotate(13) scale(1.15)"/><use xlink:href="#bloom0" transform="translate(46 87) rotate(-7) scale(0.76)"/><use xlink:href="#bloom2" transform="translate(3 78) rotate(9) scale(1.22)"/><use xlink:href="#petal0" transform="translate(66 71) rotate(-25) scale(0.91)"/><use xlink:href="#petal1" transform="translate(33 37) rotate(-30) scale(0.91)"/></g></svg></div>
           <div class="page"><nav class="booknav" aria-label="第9幕，共九幕">
-    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
-    <span class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-19)"/></svg></span>
+    <button class="prev" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>上一幕</button>
+    <span class="trail" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -36 112 72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nowCandy"><use xlink:href="#candy0" transform="rotate(-18)"/></svg></span>
     <button class="whole" type="button"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 26 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="mail"><rect x="2" y="4" width="22" height="16" rx="3" fill="#fff9df" stroke="#b96937" stroke-width="1.5"/><path d="M3 6L13 14L23 6" fill="none" stroke="#b96937" stroke-width="1.5"/><use xlink:href="#heart" transform="translate(13 13) rotate(-3) scale(0.38)" color="#ed4937"/></svg>读整封信</button></nav>
           <div class="spread">
            <div class="sceneArt">
@@ -962,7 +975,7 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
           </div>
           
           </div>
-          </section></div><section id="letter" aria-label="一大袋好话，送给你俩" tabindex="-1"><div class="readbar"><button type="button" id="backAct"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M4 13L11 6L18 13" fill="none" stroke="currentColor" stroke-width="2.7"/></svg><span>回到刚才那一幕</span></button></div><article class="sheet"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-70 -16 140 32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="topflower"><path d="M-53 1Q-33 8-13 0" fill="none" stroke="#729638" stroke-width="1.5"/><use xlink:href="#leaf0" transform="translate(-32 4) rotate(-69) scale(0.56)"/><use xlink:href="#leaf2" transform="translate(-23 3) rotate(-24) scale(0.41)"/><use xlink:href="#bloom0" transform="translate(-39 3) rotate(10) scale(0.52)"/><use xlink:href="#bloom1" transform="translate(-25 6) rotate(20) scale(0.36)"/><circle cx="-55" cy="1" r="1.66" fill="#ffba31"/><circle cx="-63" cy="0" r="1.3" fill="#ffba31"/><g transform="scale(-1 1)" ><path d="M-53 1Q-33 8-13 0" fill="none" stroke="#729638" stroke-width="1.5"/><use xlink:href="#leaf0" transform="translate(-32 4) rotate(-69) scale(0.56)"/><use xlink:href="#leaf2" transform="translate(-23 3) rotate(-24) scale(0.41)"/><use xlink:href="#bloom0" transform="translate(-39 3) rotate(10) scale(0.52)"/><use xlink:href="#bloom1" transform="translate(-25 6) rotate(20) scale(0.36)"/><circle cx="-55" cy="1" r="1.66" fill="#ffba31"/><circle cx="-63" cy="0" r="1.3" fill="#ffba31"/></g><use xlink:href="#heart" transform="translate(0 1) rotate(-7) scale(0.89)" color="#f13b2f"/></svg><div class="copy"><div class="para lineOne"><span class="margin" data-flavor="0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-19deg)"><use xlink:href="#candy0"/></svg></span><p>宇红姐姐，新婚快乐呀！</p></div>
+          </section></div><section id="letter" aria-label="一大袋好话，送给你俩" tabindex="-1"><div class="readbar"><button type="button" id="backAct"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 22 22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="nav-arrow"><path d="M14 4L7 11L14 18" fill="none" stroke="currentColor" stroke-width="2.7"/></svg><span>回到刚才那一幕</span></button></div><article class="sheet"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-70 -16 140 32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="topflower"><path d="M-53 1Q-33 8-13 0" fill="none" stroke="#729638" stroke-width="1.5"/><use xlink:href="#leaf0" transform="translate(-32 4) rotate(-69) scale(0.56)"/><use xlink:href="#leaf2" transform="translate(-23 3) rotate(-24) scale(0.41)"/><use xlink:href="#bloom0" transform="translate(-39 3) rotate(10) scale(0.52)"/><use xlink:href="#bloom1" transform="translate(-25 6) rotate(20) scale(0.36)"/><circle cx="-55" cy="1" r="1.66" fill="#ffba31"/><circle cx="-63" cy="0" r="1.3" fill="#ffba31"/><g transform="scale(-1 1)" ><path d="M-53 1Q-33 8-13 0" fill="none" stroke="#729638" stroke-width="1.5"/><use xlink:href="#leaf0" transform="translate(-32 4) rotate(-69) scale(0.56)"/><use xlink:href="#leaf2" transform="translate(-23 3) rotate(-24) scale(0.41)"/><use xlink:href="#bloom0" transform="translate(-39 3) rotate(10) scale(0.52)"/><use xlink:href="#bloom1" transform="translate(-25 6) rotate(20) scale(0.36)"/><circle cx="-55" cy="1" r="1.66" fill="#ffba31"/><circle cx="-63" cy="0" r="1.3" fill="#ffba31"/></g><use xlink:href="#heart" transform="translate(0 1) rotate(-7) scale(0.89)" color="#f13b2f"/></svg><div class="copy"><div class="para lineOne"><span class="margin" data-flavor="0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-19deg)"><use xlink:href="#candy0"/></svg></span><p>宇红姐姐，新婚快乐呀！</p></div>
 <div class="para"><span class="margin" data-flavor="1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(17deg)"><use xlink:href="#candy1"/></svg></span><p>姐，我真替你高兴！今天你和姐夫负责发喜糖，我负责把好听的话都说<span class="phrase">给你俩听！</span></p></div>
 <div class="para"><span class="margin" data-flavor="2"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(-12deg)"><use xlink:href="#candy2"/></svg></span><p>先祝你们甜甜蜜蜜！希望<span class="phrase">十年以后</span>，你俩手牵手出门约会，旁人见了还以为你们<span class="phrase">刚结婚呢！</span></p></div>
 <div class="para"><span class="margin" data-flavor="3"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-56 -32 112 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="sweet" style="transform:rotate(19deg)"><use xlink:href="#candy3"/></svg></span><p>再祝你们的小家热热闹闹，冰箱里装满爱吃的东西，客厅里常常笑成一团。就连商量<span class="phrase">“晚上吃什么”</span>，最后也能变成一场说走就走<span class="phrase">的约会！</span></p></div>
@@ -1050,7 +1063,7 @@ html.snap .cover,html.snap .act{scroll-snap-align:start;scroll-snap-stop:always}
 <script>(function(){
 'use strict';
 const $=s=>document.querySelector(s);
-const body=document.body, letter=$('#story'), bag=$('#openBag'), opener=$('#openButton');
+const body=document.body,bag=$('#openBag'),opener=$('#openButton');
 const media=window.matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const smooth=x=>x*x*(3-2*x);
@@ -1059,62 +1072,76 @@ const mix=(a,b,x)=>a+(b-a)*x;
 let userScrolling=false;
 function stopAutoScroll(){userScrolling=true}
 ['wheel','touchstart','pointerdown','keydown'].forEach(name=>window.addEventListener(name,stopAutoScroll,{passive:true}));
-function showLetter(event){
- if(body.classList.contains('opening'))return;
- const origin=performance.now();
- document.documentElement.classList.remove('snap');
- userScrolling=false;
- const from=window.scrollY;
- const keyboard=event.detail===0;
- bag.disabled=opener.disabled=true;
- body.classList.remove('folded');
- body.classList.add('opening');
- const to=Math.round(letter.getBoundingClientRect().top+from);
- const frame=$('#parcel').getBoundingClientRect();
- const start=frame.left+frame.width*.45,top=frame.top+from+frame.height*.31;
- const sweets=[],turns=[-19,17,-12];
- if(!media.matches){
-  const targets=letter.querySelectorAll('.a1 .sweet');
-  for(let i=0;i<3;i++){
-    const dst=targets[i], b=dst.getBoundingClientRect(), fly=dst.cloneNode(true);
-    const width=b.width;
-    const w=dst.getAttribute('viewBox').split(' ').map(Number);
-    const realWidth=parseFloat(getComputedStyle(dst).width)||width;
-    fly.setAttribute('class','flying');
-    fly.style.cssText='width:'+realWidth+'px;height:'+(realWidth*w[3]/w[2])+'px;visibility:hidden';
-    dst.style.visibility='hidden';
-    document.body.appendChild(fly);
-    sweets.push({dst,fly,x:b.left+b.width/2,y:b.top+from+b.height/2});
-  }
-  body.classList.add('is-open');
- }
 
+// Measure the three landing spots on an invisible sheet in the same viewport.
+// The bow and candies move, but the viewport never travels to another page.
+function showLetter(event){
+ if(current!==0||changing||reading)return;
+ const keyboard=event.detail===0;
+ changing=true;
+ if(media.matches){
+   setScene(1,keyboard);
+   unlockSoon(140);
+   return;
+ }
+ const origin=performance.now(),width=innerWidth,height=innerHeight;
+ const frame=$('#parcel').getBoundingClientRect();
+ const start=frame.left+frame.width*.46,top=frame.top+frame.height*.31;
+ bag.disabled=opener.disabled=true;
+ body.classList.add('opening','is-open');
+ const first=sheets[0];
+ first.classList.add('prepared');
+ first.scrollTop=0;
+ fitBook(first);
+ const sweets=Array.from(first.querySelectorAll('.sweet')).map((dst,i)=>{
+    const b=dst.getBoundingClientRect(),fly=dst.cloneNode(true);
+    const w=dst.getAttribute('viewBox').split(' ').map(Number);
+    const size=parseFloat(getComputedStyle(dst).width)||b.width;
+    fly.setAttribute('class','flying');
+    fly.style.cssText='width:'+size+'px;height:'+(size*w[3]/w[2])+'px;visibility:hidden';
+    dst.style.visibility='hidden';
+    body.appendChild(fly);
+    return {dst,fly,radius:size*Math.hypot(1,w[3]/w[2])/2,x:b.left+b.width/2,y:b.top+b.height/2,spin:[-19,17,-12][i]};
+ });
+ const note=$('#giftNote');
+ const titleBottom=$('.intro-line').getBoundingClientRect().bottom;
+ const limit=Math.min(frame.width*.29,Math.max(0,top-titleBottom-Math.max(42,sweets[0].radius*1.44+4)));
  function opening(now){
-   const t=media.matches?1:clamp((now-origin)/825);
-   const camera=mix(from,to,ease(.22,1,t));
-   if(!userScrolling)window.scrollTo(0,camera);
-   sweets.forEach(({fly,dst,x,y},i)=>{
-      let f=clamp((t-.105-i*.047)/(.785-i*.004));
-      const spring=ease(0,.24,f);
-      const arc=Math.sin(Math.PI*clamp(f/.56));
-      const center=i===2?mix(sweets[0].x,x,ease(.805,1,f)):x;
-      const dx=mix(start,center,ease(.142,.505,f))+[-.23,.008,.176][i]*frame.width*arc;
-      const rise=frame.width*(.29-i*.053)*Math.sin(Math.PI*clamp(f/.59));
-      const dy=mix(top+camera-from-rise-frame.width*(2-i)*.17*ease(.28,.62,f),y,ease(.45,i===2?.82:1,f));
-      const size=(mix(.28,1.49,spring)-.49*ease(.37,.52,f))*(i===2?1-.44*ease(.28,.49,f)+.44*ease(.85,.995,f):1);
+   const t=media.matches||innerWidth!==width||innerHeight!==height?1:clamp((now-origin)/825);
+   if(t<.46){
+     note.style.opacity=1-ease(.005,.147,t);
+     pageSet[0].style.opacity=1-ease(.29,.46,t);
+   }else{
+     if(current===0){
+       first.classList.remove('prepared');
+       setScene(1,false);
+       pageSet[0].style.removeProperty('opacity');
+       note.style.removeProperty('opacity');
+     }
+     first.style.opacity=ease(.46,.68,t);
+     first.style.setProperty('--arrival',ease(.755,.975,t));
+   }
+   sweets.forEach(({fly,dst,radius,x,y,spin},i)=>{
+      const f=clamp((t-[.085,.14,.11][i])/[.79,.845,.655][i]);
+      const size=mix(.19,1.39,ease(0,.27,f))-.39*ease(.37,.698,f);
+      const inset=radius*size+1;
+      const arc=Math.sin(Math.PI*clamp(f/[.63,.68,1][i]));
+      const dx=clamp(mix(start,x,ease(i ? .105 : 0,[.81,.708,1][i],f))+[-.095,.075,.295][i]*frame.width*arc,inset,width-inset);
+      const dy=mix(top,y,ease(.39,1,f))-limit*(1-i*.17)*Math.sin(Math.PI*clamp(f/.81));
+      const roll=ease(.025,i===1 ? .702 : .956,f);
       if(f>0)fly.style.visibility='visible';
-      fly.style.transform='translate('+dx+'px,'+dy+'px) translate(-50%,-50%) rotate('+((i===1?-1:1)*360*(f-1)+turns[i])+'deg) scale('+size+')';
+      fly.style.transform='translate('+dx+'px,'+dy+'px) translate(-50%,-50%) rotate('+((i===1?-1:1)*310*(roll-1)+spin)+'deg) scale('+size+')';
       if(f>=1){dst.style.visibility='';fly.remove()}
    });
    if(t<1){requestAnimationFrame(opening);return}
-   body.classList.remove('opening');
-   body.classList.add('unwrapped');
-   body.classList.remove('is-open');
+   first.style.removeProperty('opacity');
+   first.style.removeProperty('--arrival');
+   body.classList.remove('opening','is-open');
    bag.disabled=opener.disabled=false;
-   document.documentElement.classList.add('snap');
-   if(!userScrolling&&keyboard)sheets[0].focus({preventScroll:true});
+   changing=false;
+   if(keyboard)focusPage(first);
  }
- if(media.matches)opening(origin+850);else requestAnimationFrame(opening);
+ requestAnimationFrame(opening);
 }
 bag.addEventListener('click',showLetter);
 opener.addEventListener('click',showLetter);
@@ -1250,9 +1277,10 @@ function playWalk(event){
  again.disabled=play.disabled=true;
  userScrolling=false;
  const keyboard=event.detail===0;
- const from=window.scrollY,rect=stage.getBoundingClientRect();
- const bottom=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
- const to=Math.min(bottom,from+Math.max(0,Math.min(rect.top-8,rect.bottom-window.innerHeight+14)));
+ const pane=stage.closest(".act,#letter");
+ const from=pane.scrollTop,rect=stage.getBoundingClientRect();
+ const bottom=Math.max(0,pane.scrollHeight-pane.clientHeight);
+ const to=Math.min(bottom,from+Math.max(0,Math.min(rect.top-8,rect.bottom-pane.clientHeight+14)));
  const target=to-from>2?to:from;
  let lastY=from,centering=target>from;
  stage.dataset.view='playing';
@@ -1260,9 +1288,9 @@ function playWalk(event){
  const origin=performance.now();
  const frame=now=>{
     const elapsed=media.matches?runTime:clamp(now-origin,0,runTime);
-    if(centering && Math.abs(window.scrollY-lastY)>2)userScrolling=true;
+    if(centering && (Math.abs(pane.scrollTop-lastY)>2||!pane.contains(stage)||!pane.clientHeight))userScrolling=true;
     if(centering&&!userScrolling){
-      lastY=mix(from,target,ease(0,260,elapsed));window.scrollTo(0,lastY);
+      lastY=mix(from,target,ease(0,260,elapsed));pane.scrollTop=lastY;
       if(elapsed>=260)centering=false
     }
     paint(elapsed);
@@ -1273,90 +1301,164 @@ function playWalk(event){
     again.disabled=false;
     walking=false;
     lockUntil=performance.now()+270;
-    if(keyboard&&!userScrolling)again.focus({preventScroll:true});
+    if(keyboard&&!userScrolling&&again.offsetWidth)focusPage(again);
  };
  if(media.matches)frame(origin+runTime);else{paint(0);requestAnimationFrame(frame)}
 }
 paint(0);stage.dataset.view='ready';scene.setAttribute('aria-label',introLabel);
 play.addEventListener('click',playWalk);
 again.addEventListener('click',playWalk);
-// Each illustrated page is a real section. No swipes or touch events are cancelled.
+// Only the current act can participate in layout, focus or hit testing.
 const doc=document.documentElement,book=$('#story'),sheets=Array.from(book.querySelectorAll('.act'));
 const slot=$('#sceneSlot'),complete=$('#letter'),paper=complete.querySelector('.sheet'),backAct=$('#backAct');
 const pageSet=[$('.cover'),...sheets];
-let returnPage=null,changing=false;
+let current=0,reading=false,changing=false,fitPending=0,savedScroll=0;
 slot.appendChild(stage);
-// Fit the drawing to the remaining space, never shrink the letter type.
-// Tall text at an accessibility zoom level can extend beyond one screen.
-let fitPending=0;
-function fitBook(){
- fitPending=0;
- if(body.classList.contains('reading'))return;
- const drawings=sheets.map(el=>el.querySelector('.moment,.illustration'));
- drawings.forEach(el=>el.style.removeProperty('--picture-limit'));
- if(innerWidth>=950&&innerWidth/innerHeight>1.2||innerHeight<=560&&innerWidth>=570)return;
- const available=window.innerHeight;
- const constraints=sheets.map((el,i)=>{
-    const diff=el.getBoundingClientRect().height-available;
-    if(diff<=.9)return 0;
-    const art=drawings[i];
-    return Math.max(211,Math.floor(art.offsetWidth-(diff+2)*(i===7?410/312:400/270)));
- });
- drawings.forEach((el,i)=>{if(constraints[i])el.style.setProperty('--picture-limit',constraints[i]+'px')});
+
+function focusPage(el){
+ try{el.focus({preventScroll:true})}catch(_){el.focus()}
+}
+function fitBook(el){
+ if(reading||!el||el===pageSet[0])return;
+ const art=el.querySelector('.moment,.illustration');
+ if(!art)return;
+ art.style.removeProperty('--picture-limit');
+ const page=el.querySelector('.page');
+ if(getComputedStyle(el.querySelector('.spread')).flexDirection==='row'||getComputedStyle(el.querySelector('.writing')).flexDirection==='row')return;
+ // Preserve the font size. If a larger accessibility font still needs more
+ // room, it can scroll inside this act without exposing any other act.
+ const diff=page.offsetHeight-el.clientHeight;
+ if(diff>0){
+   const width=Math.max(202,Math.floor(art.offsetWidth-(diff+2)*(el===sheets[7]?410/312:400/270)));
+   art.style.setProperty('--picture-limit',width+'px');
+ }
+}
+function sizeViewport(){
+ doc.style.setProperty('--screen',innerHeight+'px');
 }
 function frameFit(){
- if(!fitPending)fitPending=requestAnimationFrame(fitBook)
+ if(fitPending)return;
+ fitPending=requestAnimationFrame(()=>{
+    fitPending=0;
+    sizeViewport();
+    fitBook(pageSet[current]);
+ })
 }
 window.addEventListener('resize',frameFit,{passive:true});
 window.addEventListener('pageshow',frameFit);
-function snapTo(el,instant=false){
- const top=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY));
- if(instant||media.matches){window.scrollTo(0,top);return}
- try{window.scrollTo({top,behavior:'smooth'})}catch(_){window.scrollTo(0,top)}
+if(document.fonts)document.fonts.ready.then(frameFit);
+function setScene(n,keyboard){
+ const old=pageSet[current],next=pageSet[n];
+ old.classList.remove('inFrame','leaving','entering');
+ current=n;
+ body.classList.toggle('folded',n===0);
+ body.classList.toggle('unwrapped',n!==0);
+ body.dataset.act=String(n+1);
+ sizeViewport();
+ next.classList.add('inFrame');
+ next.scrollTop=0;
+ fitBook(next);
+ if(next===sheets[5])startRide();
+ if(keyboard)focusPage(n===0?bag:next);
 }
-function changePage(el,key){
- if(changing||!el||body.classList.contains('opening'))return;
+function unlockSoon(ms){
+ setTimeout(()=>{
+   pageSet[current].classList.remove('entering');
+   changing=false;
+ },ms);
+}
+function changePage(n,keyboard=false){
+ if(changing||reading||n===current||n<0||n>=pageSet.length)return;
  changing=true;
- snapTo(el);
- if(key){(el===pageSet[0]?bag:el).focus({preventScroll:true})}
- setTimeout(()=>{changing=false},media.matches?70:480);
+ stopAutoScroll();
+ const previous=pageSet[current];
+ const next=pageSet[n];
+ if(media.matches){
+    setScene(n,keyboard);
+    unlockSoon(135);
+    return;
+ }
+ // A brief fade through the cream paper, with no neighbouring page in view.
+ body.classList.toggle('backward',n<current);
+ previous.classList.add('leaving');
+ setTimeout(()=>{
+   setScene(n,keyboard);
+   next.classList.add('entering');
+   unlockSoon(268);
+ },125);
 }
-function toLetter(act){
- returnPage=act;
- doc.classList.remove('snap');
+function toLetter(){
+ if(changing||reading||current===0)return;
+ stopAutoScroll();
+ savedScroll=pageSet[current].scrollTop;
+ reading=true;
  body.classList.add('reading');
  paper.appendChild(stage);
- window.scrollTo(0,0);
- backAct.focus({preventScroll:true})
+ complete.scrollTop=0;
+ focusPage(backAct);
 }
 function toPicture(){
- if(!returnPage)return;
+ if(!reading)return;
+ stopAutoScroll();
  slot.appendChild(stage);
+ reading=false;
  body.classList.remove('reading');
- fitBook();
- snapTo(returnPage,true);
- doc.classList.add('snap');
- returnPage.querySelector('.whole').focus({preventScroll:true});
- returnPage=null;
+ const el=pageSet[current];
+ fitBook(el);
+ el.scrollTop=savedScroll;
+ if(el===sheets[5])startRide();
+ focusPage(el.querySelector('.whole'));
 }
 backAct.addEventListener('click',toPicture);
 sheets.forEach((el,i)=>{
  const next=el.querySelector('.forward');
- if(next)next.addEventListener('click',e=>changePage(pageSet[i+2],e.detail===0));
- el.querySelector('.prev').addEventListener('click',e=>changePage(pageSet[i],e.detail===0));
- el.querySelector('.whole').addEventListener('click',()=>toLetter(el))
+ if(next)next.addEventListener('click',e=>changePage(i+2,e.detail===0));
+ el.querySelector('.prev').addEventListener('click',e=>changePage(i,e.detail===0));
+ el.querySelector('.whole').addEventListener('click',toLetter);
 });
+document.addEventListener('click',e=>{
+ if(changing){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+ }
+},true);
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&returnPage){toPicture();return}
- if(!doc.classList.contains('snap')||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey)return;
- if(!['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))return;
- const dir=['ArrowUp','ArrowLeft','PageUp'].includes(e.key)?-1:1;
- const idx=pageSet.findIndex(el=>{const b=el.getBoundingClientRect();return b.top<innerHeight/2&&b.bottom>=innerHeight/2});
- if(idx<0)return;
- const b=pageSet[idx].getBoundingClientRect();
- if(b.height>innerHeight+3&&((dir===1&&b.bottom>innerHeight+3)||(dir===-1&&b.top<-3)))return;
- e.preventDefault();changePage(pageSet[idx+dir],true)
+ if(e.key==='Escape'&&reading){toPicture();return}
+ if(reading||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.repeat)return;
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ e.preventDefault();
+ if(current===0){
+   if(e.key==='ArrowRight')opener.click();
+ }else changePage(current+(e.key==='ArrowRight'?1:-1),true);
 });
+
+// Deliberate one-finger horizontal swipes only. Leave vertical gestures,
+// pinch zoom, long presses and the browser's edge gestures alone.
+let swipe=null;
+book.addEventListener('touchstart',e=>{
+ swipe=null;
+ if(changing||reading||e.touches.length!==1||current===0)return;
+ const p=e.touches[0];
+ if(p.clientX<22||p.clientX>innerWidth-22||window.visualViewport&&visualViewport.scale>1.05)return;
+ swipe={id:p.identifier,x:p.clientX,y:p.clientY,time:performance.now(),page:current};
+},{passive:true});
+book.addEventListener('touchmove',e=>{
+ if(!swipe)return;
+ const p=e.touches[0];
+ if(e.touches.length!==1||p.identifier!==swipe.id){swipe=null;return}
+ const x=Math.abs(p.clientX-swipe.x),y=Math.abs(p.clientY-swipe.y);
+ if(y>15&&y>x)swipe=null;
+},{passive:true});
+book.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
+book.addEventListener('touchend',e=>{
+ const s=swipe;swipe=null;
+ if(!s||e.touches.length||s.page!==current||performance.now()-s.time>950)return;
+ const p=e.changedTouches[0];
+ if(!p||p.identifier!==s.id)return;
+ const dx=p.clientX-s.x,dy=p.clientY-s.y;
+ if(Math.abs(dx)<clamp(innerWidth*.135,43,78)||Math.abs(dx)<Math.abs(dy)*1.55)return;
+ changePage(current+(dx<0?1:-1));
+},{passive:true});
 function swap(el,id){el.setAttributeNS('http://www.w3.org/1999/xlink','href','#'+id)}
 const suppers=['双人小火锅，越煮越红火！','一锅热汤面，煎蛋要双份！','一盘胖饺子，福气包得满满的！','一碗小汤圆，甜甜又圆圆！'];
 const wishes=[
@@ -1399,7 +1501,7 @@ const wheels=document.querySelectorAll('.spinning');
 let bikeFrame=null;
 function ride(ms){
  bikeFrame=null;
- if(media.matches||!sheets[5].classList.contains('inFrame')||body.classList.contains('reading'))return;
+ if(document.hidden||media.matches||!sheets[5].classList.contains('inFrame')||body.classList.contains('reading'))return;
  const angle=ms*.00335;
  wheels.forEach(w=>tf(w,'rotate('+((angle*1.52*180/Math.PI)%360).toFixed(2)+')'));
  pedals.forEach(({rider,side,leg,foot,rod})=>{
@@ -1413,20 +1515,15 @@ function ride(ms){
  });
  bikeFrame=requestAnimationFrame(ride)
 }
-function observePage(el,on){
- el.classList.toggle('inFrame',on);
- if(el===sheets[5]&&on&&!bikeFrame&&!media.matches)bikeFrame=requestAnimationFrame(ride);
+
+function startRide(){
+ if(!document.hidden&&!media.matches&&!reading&&current===6&&!bikeFrame)bikeFrame=requestAnimationFrame(ride);
 }
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(items=>items.forEach(item=>observePage(item.target,item.isIntersecting&&item.intersectionRatio>.18)),{threshold:[0,.19]});
- sheets.forEach(el=>observer.observe(el))
-}else{
- const scan=()=>sheets.forEach(el=>{const b=el.getBoundingClientRect();observePage(el,b.bottom>0&&b.top<innerHeight)});
- window.addEventListener('scroll',scan,{passive:true});scan()
-}
-if(media.addEventListener)media.addEventListener('change',()=>{if(!media.matches&&sheets[5].classList.contains('inFrame')&&!bikeFrame)bikeFrame=requestAnimationFrame(ride)});
-body.classList.add('interactive','folded');
-fitBook();
+document.addEventListener('visibilitychange',startRide);
+if(media.addEventListener)media.addEventListener('change',startRide);
+doc.classList.add('deck');
+body.classList.add('interactive');
+setScene(0,false);
 })();
 </script>
 </body>
